@@ -7,12 +7,13 @@ const scheduleButton = document.getElementById("scheduleButton");
 const videoTitle = document.getElementById("videoTitle");
 const videoDescription = document.getElementById("videoDescription");
 
-// Lista de carregamentos do canal oficial PlayStation Access
+// Lista de todos os carregamentos do canal PlayStation Access
 const uploadsPlaylist = "UU6yzV_xgKn8r77FkcmZyMSg";
 
 let player = null;
 let apiReady = false;
 let startRequested = false;
+let shuffleConfigured = false;
 
 function loadYouTubeAPI() {
   if (window.YT && window.YT.Player) {
@@ -42,7 +43,7 @@ function playVideo() {
   startRequested = true;
 
   videoTitle.textContent = "PlayStation Access TV";
-  videoDescription.textContent = "A emitir vídeos em modo aleatório.";
+  videoDescription.textContent = "A preparar emissão aleatória...";
 
   if (player) {
     player.playVideo();
@@ -73,19 +74,37 @@ function createPlayer() {
       autoplay: 1,
       controls: 1,
       rel: 0,
-      listType: "playlist",
-      list: uploadsPlaylist,
       origin: window.location.origin
     },
 
     events: {
       onReady: function (event) {
-        event.target.setShuffle(true);
-        event.target.setLoop(true);
-        event.target.playVideo();
+        videoDescription.textContent =
+          "A carregar os vídeos do canal...";
+
+        event.target.loadPlaylist({
+          listType: "playlist",
+          list: uploadsPlaylist,
+          index: 0
+        });
       },
 
       onStateChange: function (event) {
+        // Quando a lista estiver carregada,
+        // activar o modo aleatório.
+        if (
+          event.data === YT.PlayerState.CUED &&
+          !shuffleConfigured
+        ) {
+          shuffleConfigured = true;
+
+          event.target.setShuffle(true);
+          event.target.setLoop(true);
+
+          // Avançar para um vídeo da ordem aleatória.
+          event.target.nextVideo();
+        }
+
         if (event.data === YT.PlayerState.PLAYING) {
           const info = event.target.getVideoData();
 
@@ -93,7 +112,7 @@ function createPlayer() {
             info.title || "PlayStation Access";
 
           videoDescription.textContent =
-            "Emissão aleatória do canal oficial PlayStation Access.";
+            "Emissão aleatória do canal oficial.";
         }
       },
 
