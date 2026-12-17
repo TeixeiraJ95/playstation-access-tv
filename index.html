@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080812">
+  <title>PlayStation Access TV</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="tv-container">
+    <header class="top-bar">
+      <div class="logo">
+        <span class="playstation-symbol">▶</span>
+        <span>PLAYSTATION ACCESS TV</span>
+      </div>
+      <div class="live-indicator">
+        <span class="live-dot"></span>
+        LIVE
+      </div>
+    </header>
+
+    <main>
+      <section class="screen-area">
+        <div class="screen">
+          <div class="screen-content" id="screenContent">
+            <div class="welcome">
+              <div class="ps-logo">PS</div>
+              <h1>PLAYSTATION ACCESS</h1>
+              <p>YOUR HOME FOR PLAYSTATION</p>
+              <button id="startButton">LIGAR A TELEVISÃO</button>
+            </div>
+          </div>
+          <div class="scanlines"></div>
+        </div>
+      </section>
+
+      <section class="now-playing">
+        <div>
+          <span class="section-label">A EMITIR AGORA</span>
+          <h2 id="videoTitle">Bem-vindo à PlayStation Access TV</h2>
+          <p id="videoDescription">A tua televisão PlayStation está pronta.</p>
+        </div>
+        <div class="channel-number">CH <strong>01</strong></div>
+      </section>
+
+      <section class="controls">
+        <h2>CONTROLOS DA TELEVISÃO</h2>
+        <div class="button-row">
+          <button id="playButton">▶ REPRODUZIR</button>
+          <button id="nextButton">⏭ PRÓXIMO VÍDEO</button>
+          <button id="scheduleButton">📺 PROGRAMAÇÃO</button>
+        </div>
+      </section>
+
+      <section class="schedule" id="schedule">
+        <h2>📡 PROGRAMAÇÃO</h2>
+        <p>A grelha de emissão aparecerá aqui.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>PLAYSTATION ACCESS TV · UMA EXPERIÊNCIA DE FÃ</p>
+      <p>Não é um produto oficial da Sony ou da PlayStation.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
