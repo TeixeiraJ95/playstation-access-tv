@@ -22,43 +22,94 @@
       </div>
     </header>
 
+    <nav class="main-navigation">
+      <button class="nav-button active" data-tab="television">
+        📺 TELEVISÃO
+      </button>
+      <button class="nav-button" data-tab="playlists">
+        📂 LISTAS DE REPRODUÇÃO
+      </button>
+      <button class="nav-button" data-tab="archive">
+        🗄️ ARQUIVO
+      </button>
+    </nav>
+
     <main>
-      <section class="screen-area">
-        <div class="screen">
-          <div class="screen-content" id="screenContent">
-            <div class="welcome">
-              <div class="ps-logo">PS</div>
-              <h1>PLAYSTATION ACCESS</h1>
-              <p>YOUR HOME FOR PLAYSTATION</p>
-              <button id="startButton">LIGAR A TELEVISÃO</button>
+
+      <!-- SEPARADOR TELEVISÃO -->
+      <div class="tab-content active" id="television">
+
+        <section class="screen-area">
+          <div class="screen">
+            <div class="screen-content" id="screenContent">
+              <div class="welcome">
+                <div class="ps-logo">PS</div>
+                <h1>PLAYSTATION ACCESS</h1>
+                <p>YOUR HOME FOR PLAYSTATION</p>
+                <button id="startButton">LIGAR A TELEVISÃO</button>
+              </div>
             </div>
+            <div class="scanlines"></div>
           </div>
-          <div class="scanlines"></div>
-        </div>
-      </section>
+        </section>
 
-      <section class="now-playing">
-        <div>
-          <span class="section-label">A EMITIR AGORA</span>
-          <h2 id="videoTitle">Bem-vindo à PlayStation Access TV</h2>
-          <p id="videoDescription">A tua televisão PlayStation está pronta.</p>
-        </div>
-        <div class="channel-number">CH <strong>01</strong></div>
-      </section>
+        <section class="now-playing">
+          <div>
+            <span class="section-label">A EMITIR AGORA</span>
+            <h2 id="videoTitle">Bem-vindo à PlayStation Access TV</h2>
+            <p id="videoDescription">A tua televisão PlayStation está pronta.</p>
+          </div>
+          <div class="channel-number">CH <strong>01</strong></div>
+        </section>
 
-      <section class="controls">
-        <h2>CONTROLOS DA TELEVISÃO</h2>
-        <div class="button-row">
-          <button id="playButton">▶ REPRODUZIR</button>
-          <button id="nextButton">⏭ PRÓXIMO VÍDEO</button>
-          <button id="scheduleButton">📺 PROGRAMAÇÃO</button>
-        </div>
-      </section>
+        <section class="controls">
+          <h2>CONTROLOS DA TELEVISÃO</h2>
+          <div class="button-row">
+            <button id="playButton">▶ REPRODUZIR</button>
+            <button id="nextButton">⏭ PRÓXIMO VÍDEO</button>
+            <button id="scheduleButton">📺 PROGRAMAÇÃO</button>
+          </div>
+        </section>
 
-      <section class="schedule" id="schedule">
-        <h2>📡 PROGRAMAÇÃO</h2>
-        <p>A grelha de emissão aparecerá aqui.</p>
-      </section>
+        <section class="schedule" id="schedule">
+          <h2>📡 PROGRAMAÇÃO</h2>
+          <p>A grelha de emissão aparecerá aqui.</p>
+        </section>
+
+      </div>
+
+      <!-- SEPARADOR LISTAS DE REPRODUÇÃO -->
+      <div class="tab-content" id="playlists">
+
+        <section class="library-section">
+          <h2>📂 LISTAS DE REPRODUÇÃO</h2>
+          <p class="library-description">
+            Explora as listas de reprodução do canal PlayStation Access.
+          </p>
+
+          <div id="playlistsContainer" class="library-grid">
+            <p>As listas de reprodução aparecerão aqui.</p>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- SEPARADOR ARQUIVO -->
+      <div class="tab-content" id="archive">
+
+        <section class="library-section">
+          <h2>🗄️ ARQUIVO DE VÍDEOS</h2>
+          <p class="library-description">
+            Explora os vídeos organizados por ano e mês.
+          </p>
+
+          <div id="archiveContainer">
+            <p>O arquivo de vídeos aparecerá aqui.</p>
+          </div>
+        </section>
+
+      </div>
+
     </main>
 
     <footer>
