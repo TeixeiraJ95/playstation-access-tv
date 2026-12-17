@@ -16,39 +16,109 @@ const videos = [
 ];
 
 let currentVideo = 0;
+let player = null;
+let apiReady = false;
+let startRequested = false;
+
+function loadYouTubeAPI() {
+  if (window.YT && window.YT.Player) {
+    apiReady = true;
+    createPlayer();
+    return;
+  }
+
+  if (document.getElementById("youtube-api")) return;
+
+  const tag = document.createElement("script");
+  tag.id = "youtube-api";
+  tag.src = "https://www.youtube.com/iframe_api";
+
+  document.head.appendChild(tag);
+}
+
+window.onYouTubeIframeAPIReady = function () {
+  apiReady = true;
+
+  if (startRequested) {
+    createPlayer();
+  }
+};
 
 function playVideo() {
+  startRequested = true;
+
   const video = videos[currentVideo];
 
   videoTitle.textContent = video.title;
   videoDescription.textContent = video.description;
 
-  const iframe = document.createElement("iframe");
+  if (player && player.loadVideoById) {
+    player.loadVideoById(video.id);
+    return;
+  }
 
-  iframe.src =
-    "https://www.youtube.com/embed/" +
-    video.id +
-    "?rel=0&origin=https://teixeiraj95.github.io";
+  screenContent.innerHTML = `
+    <div id="youtube-player"
+      style="position:absolute;inset:0;width:100%;height:100%;">
+    </div>
+  `;
 
-  iframe.title = video.title;
-  iframe.allow =
-    "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-  iframe.allowFullscreen = true;
-  iframe.referrerPolicy = "strict-origin-when-cross-origin";
+  if (apiReady) {
+    createPlayer();
+  } else {
+    loadYouTubeAPI();
+  }
+}
 
-  iframe.style.width = "100%";
-  iframe.style.height = "100%";
-  iframe.style.position = "absolute";
-  iframe.style.inset = "0";
-  iframe.style.border = "0";
+function createPlayer() {
+  if (!startRequested || player) return;
 
-  screenContent.innerHTML = "";
-  screenContent.appendChild(iframe);
+  const video = videos[currentVideo];
+
+  player = new YT.Player("youtube-player", {
+    width: "100%",
+    height: "100%",
+    videoId: video.id,
+
+    playerVars: {
+      autoplay: 1,
+      controls: 1,
+      rel: 0,
+      origin: window.location.origin
+    },
+
+    events: {
+      onReady: function (event) {
+        event.target.playVideo();
+      },
+
+      onStateChange: function (event) {
+        if (event.data === YT.PlayerState.ENDED) {
+          nextVideo();
+        }
+      },
+
+      onError: function () {
+        videoDescription.textContent =
+          "Este vídeo não pode ser reproduzido. Experimenta outro vídeo.";
+      }
+    }
+  });
 }
 
 function nextVideo() {
   currentVideo = (currentVideo + 1) % videos.length;
-  playVideo();
+
+  const video = videos[currentVideo];
+
+  videoTitle.textContent = video.title;
+  videoDescription.textContent = video.description;
+
+  if (player && player.loadVideoById) {
+    player.loadVideoById(video.id);
+  } else {
+    playVideo();
+  }
 }
 
 function showSchedule() {
