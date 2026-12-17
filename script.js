@@ -9,18 +9,15 @@ const videoDescription = document.getElementById("videoDescription");
 
 const videos = [
   {
-    title: "The Games That Made Us Who We Are",
+    title: "The Ultimate Guide To PS5 | 2025 Edition",
     description: "PlayStation Access",
-    id: "oLRCbiko14w"
+    id: "kdpsSyqf3lo"
   }
 ];
 
 let currentVideo = 0;
-let televisionOn = false;
 
 function playVideo() {
-  televisionOn = true;
-
   const video = videos[currentVideo];
 
   videoTitle.textContent = video.title;
@@ -31,7 +28,7 @@ function playVideo() {
       src="https://www.youtube.com/embed/${video.id}?autoplay=1&rel=0"
       title="${video.title}"
       style="width:100%;height:100%;position:absolute;inset:0;border:0;"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
       allowfullscreen>
     </iframe>
   `;
@@ -48,11 +45,7 @@ function showSchedule() {
   });
 }
 
-function startTV() {
-  playVideo();
-}
-
-document.getElementById("startButton").addEventListener("click", startTV);
+document.getElementById("startButton").addEventListener("click", playVideo);
 playButton.addEventListener("click", playVideo);
 nextButton.addEventListener("click", nextVideo);
 scheduleButton.addEventListener("click", showSchedule);
