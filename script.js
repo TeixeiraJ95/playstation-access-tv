@@ -7,6 +7,9 @@ const scheduleButton = document.getElementById("scheduleButton");
 const videoTitle = document.getElementById("videoTitle");
 const videoDescription = document.getElementById("videoDescription");
 
+const navButtons = document.querySelectorAll(".nav-button");
+const tabContents = document.querySelectorAll(".tab-content");
+
 const channelFeed =
   "https://www.youtube.com/feeds/videos.xml?channel_id=UC6yzV_xgKn8r77FkcmZyMSg";
 
@@ -18,6 +21,46 @@ let startRequested = false;
 let videos = [];
 let shuffledVideos = [];
 let lastVideoId = null;
+
+// NAVEGAÇÃO ENTRE SEPARADORES
+
+function showTab(tabName) {
+  tabContents.forEach((tab) => {
+    tab.classList.remove("active");
+  });
+
+  navButtons.forEach((button) => {
+    button.classList.remove("active");
+  });
+
+  const selectedTab = document.getElementById(tabName);
+
+  const selectedButton = document.querySelector(
+    '.nav-button[data-tab="' + tabName + '"]'
+  );
+
+  if (selectedTab) {
+    selectedTab.classList.add("active");
+  }
+
+  if (selectedButton) {
+    selectedButton.classList.add("active");
+  }
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+
+navButtons.forEach((button) => {
+  button.addEventListener("click", function () {
+    const tabName = this.getAttribute("data-tab");
+    showTab(tabName);
+  });
+});
+
+// YOUTUBE
 
 function loadYouTubeAPI() {
   if (window.YT && window.YT.Player) {
@@ -55,6 +98,7 @@ async function loadChannelVideos() {
     }
 
     const xmlText = await response.text();
+
     const xml = new DOMParser().parseFromString(
       xmlText,
       "application/xml"
@@ -104,7 +148,6 @@ function shuffleVideos() {
       [shuffledVideos[j], shuffledVideos[i]];
   }
 
-  // Evitar repetir o último vídeo quando começa uma nova ronda.
   if (
     shuffledVideos.length > 1 &&
     shuffledVideos[0].id === lastVideoId
@@ -208,6 +251,8 @@ function showSchedule() {
     behavior: "smooth"
   });
 }
+
+// BOTÕES DA TELEVISÃO
 
 document.getElementById("startButton").addEventListener("click", playVideo);
 playButton.addEventListener("click", playVideo);
