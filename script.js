@@ -7,9 +7,6 @@ const scheduleButton = document.getElementById("scheduleButton");
 const videoTitle = document.getElementById("videoTitle");
 const videoDescription = document.getElementById("videoDescription");
 
-const navButtons = document.querySelectorAll(".nav-button");
-const tabContents = document.querySelectorAll(".tab-content");
-
 const channelFeed =
   "https://www.youtube.com/feeds/videos.xml?channel_id=UC6yzV_xgKn8r77FkcmZyMSg";
 
@@ -22,19 +19,20 @@ let videos = [];
 let shuffledVideos = [];
 let lastVideoId = null;
 
+// =====================================
 // NAVEGAÇÃO ENTRE SEPARADORES
+// =====================================
 
 function showTab(tabName) {
-  tabContents.forEach((tab) => {
+  document.querySelectorAll(".tab-content").forEach((tab) => {
     tab.classList.remove("active");
   });
 
-  navButtons.forEach((button) => {
+  document.querySelectorAll(".nav-button").forEach((button) => {
     button.classList.remove("active");
   });
 
   const selectedTab = document.getElementById(tabName);
-
   const selectedButton = document.querySelector(
     '.nav-button[data-tab="' + tabName + '"]'
   );
@@ -53,14 +51,22 @@ function showTab(tabName) {
   });
 }
 
-navButtons.forEach((button) => {
-  button.addEventListener("click", function () {
-    const tabName = this.getAttribute("data-tab");
+// Delegação de eventos para os três separadores
+document.addEventListener("click", function (event) {
+  const button = event.target.closest(".nav-button");
+
+  if (!button) return;
+
+  const tabName = button.getAttribute("data-tab");
+
+  if (tabName) {
     showTab(tabName);
-  });
+  }
 });
 
-// YOUTUBE
+// =====================================
+// YOUTUBE API
+// =====================================
 
 function loadYouTubeAPI() {
   if (window.YT && window.YT.Player) {
@@ -84,6 +90,10 @@ window.onYouTubeIframeAPIReady = function () {
     createPlayer();
   }
 };
+
+// =====================================
+// CARREGAR VÍDEOS DO CANAL
+// =====================================
 
 async function loadChannelVideos() {
   videoDescription.textContent = "A procurar vídeos do canal...";
@@ -118,7 +128,7 @@ async function loadChannelVideos() {
         id: idElement ? idElement.textContent.trim() : "",
         title: titleElement ? titleElement.textContent.trim() : ""
       };
-    }).filter(video => video.id && video.title);
+    }).filter((video) => video.id && video.title);
 
     if (videos.length === 0) {
       throw new Error("Não foram encontrados vídeos.");
@@ -137,6 +147,10 @@ async function loadChannelVideos() {
       "Erro ao carregar vídeos: " + error.message;
   }
 }
+
+// =====================================
+// MISTURAR VÍDEOS ALEATORIAMENTE
+// =====================================
 
 function shuffleVideos() {
   shuffledVideos = [...videos];
@@ -157,6 +171,10 @@ function shuffleVideos() {
   }
 }
 
+// =====================================
+// REPRODUZIR VÍDEO ALEATÓRIO
+// =====================================
+
 function playRandomVideo() {
   if (!player || videos.length === 0) return;
 
@@ -175,6 +193,10 @@ function playRandomVideo() {
 
   player.loadVideoById(video.id);
 }
+
+// =====================================
+// CRIAR LEITOR YOUTUBE
+// =====================================
 
 function createPlayer() {
   if (!startRequested || player) return;
@@ -201,7 +223,7 @@ function createPlayer() {
         }
       },
 
-      onError: function (event) {
+      onError: function () {
         videoDescription.textContent =
           "O YouTube não conseguiu reproduzir este vídeo. A tentar outro...";
 
@@ -212,6 +234,10 @@ function createPlayer() {
     }
   });
 }
+
+// =====================================
+// LIGAR TELEVISÃO
+// =====================================
 
 function playVideo() {
   if (player) {
@@ -237,6 +263,10 @@ function playVideo() {
   }
 }
 
+// =====================================
+// PRÓXIMO VÍDEO
+// =====================================
+
 function nextVideo() {
   if (videos.length > 0 && player) {
     playRandomVideo();
@@ -246,15 +276,34 @@ function nextVideo() {
   }
 }
 
+// =====================================
+// PROGRAMAÇÃO
+// =====================================
+
 function showSchedule() {
-  document.getElementById("schedule").scrollIntoView({
-    behavior: "smooth"
-  });
+  const schedule = document.getElementById("schedule");
+
+  if (schedule) {
+    schedule.scrollIntoView({
+      behavior: "smooth"
+    });
+  }
 }
 
+// =====================================
 // BOTÕES DA TELEVISÃO
+// =====================================
 
 document.getElementById("startButton").addEventListener("click", playVideo);
-playButton.addEventListener("click", playVideo);
-nextButton.addEventListener("click", nextVideo);
-scheduleButton.addEventListener("click", showSchedule);
+
+if (playButton) {
+  playButton.addEventListener("click", playVideo);
+}
+
+if (nextButton) {
+  nextButton.addEventListener("click", nextVideo);
+}
+
+if (scheduleButton) {
+  scheduleButton.addEventListener("click", showSchedule);
+}
