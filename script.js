@@ -9,9 +9,9 @@ const videoDescription = document.getElementById("videoDescription");
 
 const videos = [
   {
-    title: "The Ultimate Guide To PS5 | 2025 Edition",
+    title: "Vídeo PlayStation Access",
     description: "PlayStation Access",
-    id: "kdpsSyqf3lo"
+    id: "3o_rCP8rIV8"
   }
 ];
 
@@ -25,10 +25,10 @@ function playVideo() {
 
   screenContent.innerHTML = `
     <iframe
-      src="https://www.youtube.com/embed/${video.id}?autoplay=1&rel=0"
+      src="https://www.youtube.com/embed/${video.id}?rel=0"
       title="${video.title}"
       style="width:100%;height:100%;position:absolute;inset:0;border:0;"
-      allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
       allowfullscreen>
     </iframe>
   `;
