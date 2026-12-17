@@ -7,15 +7,9 @@ const scheduleButton = document.getElementById("scheduleButton");
 const videoTitle = document.getElementById("videoTitle");
 const videoDescription = document.getElementById("videoDescription");
 
-const videos = [
-  {
-    title: "Vídeo PlayStation Access",
-    description: "PlayStation Access",
-    id: "3o_rCP8rIV8"
-  }
-];
+// Lista de carregamentos do canal oficial PlayStation Access
+const uploadsPlaylist = "UU6yzV_xgKn8r77FkcmZyMSg";
 
-let currentVideo = 0;
 let player = null;
 let apiReady = false;
 let startRequested = false;
@@ -47,13 +41,11 @@ window.onYouTubeIframeAPIReady = function () {
 function playVideo() {
   startRequested = true;
 
-  const video = videos[currentVideo];
+  videoTitle.textContent = "PlayStation Access TV";
+  videoDescription.textContent = "A emitir vídeos em modo aleatório.";
 
-  videoTitle.textContent = video.title;
-  videoDescription.textContent = video.description;
-
-  if (player && player.loadVideoById) {
-    player.loadVideoById(video.id);
+  if (player) {
+    player.playVideo();
     return;
   }
 
@@ -73,51 +65,49 @@ function playVideo() {
 function createPlayer() {
   if (!startRequested || player) return;
 
-  const video = videos[currentVideo];
-
   player = new YT.Player("youtube-player", {
     width: "100%",
     height: "100%",
-    videoId: video.id,
 
     playerVars: {
       autoplay: 1,
       controls: 1,
       rel: 0,
+      listType: "playlist",
+      list: uploadsPlaylist,
       origin: window.location.origin
     },
 
     events: {
       onReady: function (event) {
+        event.target.setShuffle(true);
+        event.target.setLoop(true);
         event.target.playVideo();
       },
 
       onStateChange: function (event) {
-        if (event.data === YT.PlayerState.ENDED) {
-          nextVideo();
+        if (event.data === YT.PlayerState.PLAYING) {
+          const info = event.target.getVideoData();
+
+          videoTitle.textContent =
+            info.title || "PlayStation Access";
+
+          videoDescription.textContent =
+            "Emissão aleatória do canal oficial PlayStation Access.";
         }
       },
 
-      onError: function () {
+      onError: function (event) {
         videoDescription.textContent =
-          "Este vídeo não pode ser reproduzido. Experimenta outro vídeo.";
+          "Erro do YouTube: " + event.data;
       }
     }
   });
 }
 
 function nextVideo() {
-  currentVideo = (currentVideo + 1) % videos.length;
-
-  const video = videos[currentVideo];
-
-  videoTitle.textContent = video.title;
-  videoDescription.textContent = video.description;
-
-  if (player && player.loadVideoById) {
-    player.loadVideoById(video.id);
-  } else {
-    playVideo();
+  if (player) {
+    player.nextVideo();
   }
 }
 
