@@ -23,15 +23,27 @@ function playVideo() {
   videoTitle.textContent = video.title;
   videoDescription.textContent = video.description;
 
-  screenContent.innerHTML = `
-    <iframe
-      src="https://www.youtube.com/embed/${video.id}?rel=0"
-      title="${video.title}"
-      style="width:100%;height:100%;position:absolute;inset:0;border:0;"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-      allowfullscreen>
-    </iframe>
-  `;
+  const iframe = document.createElement("iframe");
+
+  iframe.src =
+    "https://www.youtube.com/embed/" +
+    video.id +
+    "?rel=0&origin=https://teixeiraj95.github.io";
+
+  iframe.title = video.title;
+  iframe.allow =
+    "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+  iframe.allowFullscreen = true;
+  iframe.referrerPolicy = "strict-origin-when-cross-origin";
+
+  iframe.style.width = "100%";
+  iframe.style.height = "100%";
+  iframe.style.position = "absolute";
+  iframe.style.inset = "0";
+  iframe.style.border = "0";
+
+  screenContent.innerHTML = "";
+  screenContent.appendChild(iframe);
 }
 
 function nextVideo() {
