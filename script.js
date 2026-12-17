@@ -1,6 +1,5 @@
 
 const screenContent = document.getElementById("screenContent");
-const startButton = document.getElementById("startButton");
 const playButton = document.getElementById("playButton");
 const nextButton = document.getElementById("nextButton");
 const scheduleButton = document.getElementById("scheduleButton");
@@ -10,38 +9,17 @@ const videoDescription = document.getElementById("videoDescription");
 
 const videos = [
   {
-    title: "PlayStation Access",
-    description: "Bem-vindo à tua televisão PlayStation.",
-    id: "jfKfPfyJRdk"
+    title: "The Games That Made Us Who We Are",
+    description: "PlayStation Access",
+    id: "oLRCbiko14w"
   }
 ];
 
 let currentVideo = 0;
 let televisionOn = false;
 
-function showWelcome() {
-  screenContent.innerHTML = `
-    <div class="welcome">
-      <div class="ps-logo">PS</div>
-      <h1>PLAYSTATION ACCESS</h1>
-      <p>YOUR HOME FOR PLAYSTATION</p>
-      <button id="startButton">LIGAR A TELEVISÃO</button>
-    </div>
-  `;
-
-  document.getElementById("startButton").addEventListener("click", startTV);
-}
-
-function startTV() {
-  televisionOn = true;
-  playVideo();
-}
-
 function playVideo() {
-  if (!televisionOn) {
-    startTV();
-    return;
-  }
+  televisionOn = true;
 
   const video = videos[currentVideo];
 
@@ -50,8 +28,9 @@ function playVideo() {
 
   screenContent.innerHTML = `
     <iframe
-      src="https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0"
+      src="https://www.youtube.com/embed/${video.id}?autoplay=1&rel=0"
       title="${video.title}"
+      style="width:100%;height:100%;position:absolute;inset:0;border:0;"
       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
       allowfullscreen>
     </iframe>
@@ -69,9 +48,11 @@ function showSchedule() {
   });
 }
 
-startButton.addEventListener("click", startTV);
+function startTV() {
+  playVideo();
+}
+
+document.getElementById("startButton").addEventListener("click", startTV);
 playButton.addEventListener("click", playVideo);
 nextButton.addEventListener("click", nextVideo);
 scheduleButton.addEventListener("click", showSchedule);
-
-showWelcome();
