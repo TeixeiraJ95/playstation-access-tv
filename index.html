@@ -6,16 +6,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080812">
   <title>PlayStation Access TV</title>
+
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <div class="tv-container">
+
     <header class="top-bar">
       <div class="logo">
         <span class="playstation-symbol">▶</span>
         <span>PLAYSTATION ACCESS TV</span>
       </div>
+
       <div class="live-indicator">
         <span class="live-dot"></span>
         LIVE
@@ -26,9 +29,11 @@
       <button class="nav-button active" data-tab="television">
         📺 TELEVISÃO
       </button>
+
       <button class="nav-button" data-tab="playlists">
         📂 LISTAS DE REPRODUÇÃO
       </button>
+
       <button class="nav-button" data-tab="archive">
         🗄️ ARQUIVO
       </button>
@@ -36,19 +41,26 @@
 
     <main>
 
-      <!-- SEPARADOR TELEVISÃO -->
+      <!-- TELEVISÃO -->
       <div class="tab-content active" id="television">
 
         <section class="screen-area">
           <div class="screen">
+
             <div class="screen-content" id="screenContent">
               <div class="welcome">
                 <div class="ps-logo">PS</div>
+
                 <h1>PLAYSTATION ACCESS</h1>
+
                 <p>YOUR HOME FOR PLAYSTATION</p>
-                <button id="startButton">LIGAR A TELEVISÃO</button>
+
+                <button id="startButton">
+                  LIGAR A TELEVISÃO
+                </button>
               </div>
             </div>
+
             <div class="scanlines"></div>
           </div>
         </section>
@@ -56,14 +68,24 @@
         <section class="now-playing">
           <div>
             <span class="section-label">A EMITIR AGORA</span>
-            <h2 id="videoTitle">Bem-vindo à PlayStation Access TV</h2>
-            <p id="videoDescription">A tua televisão PlayStation está pronta.</p>
+
+            <h2 id="videoTitle">
+              Bem-vindo à PlayStation Access TV
+            </h2>
+
+            <p id="videoDescription">
+              A tua televisão PlayStation está pronta.
+            </p>
           </div>
-          <div class="channel-number">CH <strong>01</strong></div>
+
+          <div class="channel-number">
+            CH <strong>01</strong>
+          </div>
         </section>
 
         <section class="controls">
           <h2>CONTROLOS DA TELEVISÃO</h2>
+
           <div class="button-row">
             <button id="playButton">▶ REPRODUZIR</button>
             <button id="nextButton">⏭ PRÓXIMO VÍDEO</button>
@@ -78,11 +100,13 @@
 
       </div>
 
-      <!-- SEPARADOR LISTAS DE REPRODUÇÃO -->
+      <!-- LISTAS DE REPRODUÇÃO -->
       <div class="tab-content" id="playlists">
 
         <section class="library-section">
+
           <h2>📂 LISTAS DE REPRODUÇÃO</h2>
+
           <p class="library-description">
             Explora as listas de reprodução do canal PlayStation Access.
           </p>
@@ -90,15 +114,18 @@
           <div id="playlistsContainer" class="library-grid">
             <p>As listas de reprodução aparecerão aqui.</p>
           </div>
+
         </section>
 
       </div>
 
-      <!-- SEPARADOR ARQUIVO -->
+      <!-- ARQUIVO -->
       <div class="tab-content" id="archive">
 
         <section class="library-section">
+
           <h2>🗄️ ARQUIVO DE VÍDEOS</h2>
+
           <p class="library-description">
             Explora os vídeos organizados por ano e mês.
           </p>
@@ -106,6 +133,7 @@
           <div id="archiveContainer">
             <p>O arquivo de vídeos aparecerá aqui.</p>
           </div>
+
         </section>
 
       </div>
@@ -116,8 +144,10 @@
       <p>PLAYSTATION ACCESS TV · UMA EXPERIÊNCIA DE FÃ</p>
       <p>Não é um produto oficial da Sony ou da PlayStation.</p>
     </footer>
+
   </div>
 
   <script src="script.js"></script>
+
 </body>
 </html>
