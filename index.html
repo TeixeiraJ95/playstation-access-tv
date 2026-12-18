@@ -5,15 +5,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080812">
+
   <title>PlayStation Access TV</title>
 
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
   <div class="tv-container">
 
     <header class="top-bar">
+
       <div class="logo">
         <span class="playstation-symbol">▶</span>
         <span>PLAYSTATION ACCESS TV</span>
@@ -23,9 +26,13 @@
         <span class="live-dot"></span>
         LIVE
       </div>
+
     </header>
 
+    <!-- NAVEGAÇÃO PRINCIPAL -->
+
     <nav class="main-navigation">
+
       <button class="nav-button active" data-tab="television">
         📺 TELEVISÃO
       </button>
@@ -37,18 +44,23 @@
       <button class="nav-button" data-tab="archive">
         🗄️ ARQUIVO
       </button>
+
     </nav>
 
     <main>
 
       <!-- TELEVISÃO -->
+
       <div class="tab-content active" id="television">
 
         <section class="screen-area">
+
           <div class="screen">
 
             <div class="screen-content" id="screenContent">
+
               <div class="welcome">
+
                 <div class="ps-logo">PS</div>
 
                 <h1>PLAYSTATION ACCESS</h1>
@@ -58,15 +70,21 @@
                 <button id="startButton">
                   LIGAR A TELEVISÃO
                 </button>
+
               </div>
+
             </div>
 
             <div class="scanlines"></div>
+
           </div>
+
         </section>
 
         <section class="now-playing">
+
           <div>
+
             <span class="section-label">A EMITIR AGORA</span>
 
             <h2 id="videoTitle">
@@ -76,31 +94,49 @@
             <p id="videoDescription">
               A tua televisão PlayStation está pronta.
             </p>
+
           </div>
 
           <div class="channel-number">
             CH <strong>01</strong>
           </div>
+
         </section>
 
         <section class="controls">
+
           <h2>CONTROLOS DA TELEVISÃO</h2>
 
           <div class="button-row">
-            <button id="playButton">▶ REPRODUZIR</button>
-            <button id="nextButton">⏭ PRÓXIMO VÍDEO</button>
-            <button id="scheduleButton">📺 PROGRAMAÇÃO</button>
+
+            <button id="playButton">
+              ▶ REPRODUZIR
+            </button>
+
+            <button id="nextButton">
+              ⏭ PRÓXIMO VÍDEO
+            </button>
+
+            <button id="scheduleButton">
+              📺 PROGRAMAÇÃO
+            </button>
+
           </div>
+
         </section>
 
         <section class="schedule" id="schedule">
+
           <h2>📡 PROGRAMAÇÃO</h2>
+
           <p>A grelha de emissão aparecerá aqui.</p>
+
         </section>
 
       </div>
 
       <!-- LISTAS DE REPRODUÇÃO -->
+
       <div class="tab-content" id="playlists">
 
         <section class="library-section">
@@ -108,11 +144,27 @@
           <h2>📂 LISTAS DE REPRODUÇÃO</h2>
 
           <p class="library-description">
-            Explora as listas de reprodução do canal PlayStation Access.
+            Explora as listas de reprodução oficiais do canal PlayStation Access.
           </p>
 
+          <div id="playlistsStatus" class="library-description">
+            A carregar listas de reprodução...
+          </div>
+
+          <!-- SUBSEPARADORES DAS PLAYLISTS -->
+
+          <nav id="playlistNavigation"
+               class="playlist-navigation">
+          </nav>
+
+          <!-- VÍDEOS DA PLAYLIST SELECCIONADA -->
+
           <div id="playlistsContainer" class="library-grid">
-            <p>As listas de reprodução aparecerão aqui.</p>
+
+            <p>
+              As listas de reprodução aparecerão aqui.
+            </p>
+
           </div>
 
         </section>
@@ -120,6 +172,7 @@
       </div>
 
       <!-- ARQUIVO -->
+
       <div class="tab-content" id="archive">
 
         <section class="library-section">
@@ -127,11 +180,27 @@
           <h2>🗄️ ARQUIVO DE VÍDEOS</h2>
 
           <p class="library-description">
-            Explora os vídeos organizados por ano e mês.
+            Explora os vídeos do canal organizados por ano e mês.
           </p>
 
+          <div id="archiveStatus" class="library-description">
+            A carregar arquivo de vídeos...
+          </div>
+
+          <!-- ANOS E MESES -->
+
+          <nav id="archiveNavigation"
+               class="archive-navigation">
+          </nav>
+
+          <!-- VÍDEOS DO ARQUIVO -->
+
           <div id="archiveContainer">
-            <p>O arquivo de vídeos aparecerá aqui.</p>
+
+            <p>
+              O arquivo de vídeos aparecerá aqui.
+            </p>
+
           </div>
 
         </section>
@@ -141,8 +210,13 @@
     </main>
 
     <footer>
+
       <p>PLAYSTATION ACCESS TV · UMA EXPERIÊNCIA DE FÃ</p>
-      <p>Não é um produto oficial da Sony ou da PlayStation.</p>
+
+      <p>
+        Não é um produto oficial da Sony ou da PlayStation.
+      </p>
+
     </footer>
 
   </div>
